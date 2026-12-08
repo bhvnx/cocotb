@@ -74,9 +74,9 @@ module weighted_round_robin #(
             idx   = (pointer_r + k) % N;
             found = 0;
 
-            $display(
+            /*$display(
                 "%t RTL: Looking for a match for the given request req=%X idx=%d k=%d pointer_r=%d, credit_r=%X",
-                $time, req, idx, k, pointer_r, credit_r[idx]);
+                $time, req, idx, k, pointer_r, credit_r[idx]);*/
 
             // Check if this requestor is requesting and has credit.
             if ((req[idx] == 1'b1) && (credit_r[idx] != 0)) begin : ack_set_loop_req
@@ -124,7 +124,9 @@ module weighted_round_robin #(
                   credit_n[index] = prio_reg[index] + 1;
                 // Fitz: updated code to account for pending priority update in the same cycle
                 else
-                  credit_n[index] = prio_current[index] + 1;
+                  credit_n[index] = (prio_current[index] == 0)
+                                    ? credit_r[index]
+                                    : prio_current[index] + 1;
             end
             // Update pointer
             pointer_n = (idx + 1) % N;
@@ -139,7 +141,7 @@ module weighted_round_robin #(
     // ----------------------------------------------------------------
     // Sequential State Update
     // ----------------------------------------------------------------
-    always_ff @(posedge clk or posedge rst) begin   // active-high async reset: edge polarity matches if (rst)
+    always_ff @(posedge clk) begin   // synchronous reset only (§10.2)
         if (rst) begin
             // Reset all registers
             for (int i = 0; i < N; i++) begin
@@ -162,15 +164,18 @@ module weighted_round_robin #(
             // ------------------------------------------------------------
             // 2) Update credit counters, pointer
             // ------------------------------------------------------------
+            // §6.3 / §7.1: pointer always advances on every grant or replenish
+            pointer_r <= pointer_n;
+
+            // §6.2: credits update on ack=1 (decrement) or replenish (refill);
+            // when grant is issued with ack=0, credits are unchanged
             if (ack || (gnt_w == 0)) begin
                 $display("%t RTL: Flop req=%X gnt_id=%d gnt_w=%X pointer_r=%d pointer_n=%d", $time,
                          req, gnt_id, gnt_w, pointer_r, pointer_n);
                 for (int i = 0; i < N; i++) begin
-                    credit_r[i] <= #2 credit_n[i];
+                    credit_r[i] <= credit_n[i];
                     $display("%t RTL: Flop Credit[%d]= %d", $time, i, credit_n[i]);
-
                 end
-                pointer_r <= #2 pointer_n;
             end
 
         end

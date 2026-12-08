@@ -1,0 +1,234 @@
+{
+  "N": 4,
+  "priority_w": 4,
+  "MAX_PRIO": 15,
+  "groups": {
+    "CG_FSM": {
+      "arbitration__gnt_w_nonzero": {
+        "count": 0,
+        "spec_ref": "\u00a78.2 ARBITRATION"
+      },
+      "replenish__no_eligible_req_nonzero": {
+        "count": 0,
+        "spec_ref": "\u00a78.2 REPLENISH"
+      },
+      "idle__req_eq_0": {
+        "count": 8,
+        "spec_ref": "\u00a78.2 IDLE"
+      }
+    },
+    "CG_GRANT_ID": {
+      "gnt_id_0": {
+        "count": 0,
+        "spec_ref": "\u00a77.2 ARB-02"
+      },
+      "gnt_id_1": {
+        "count": 0,
+        "spec_ref": "\u00a77.2 ARB-02"
+      },
+      "gnt_id_2": {
+        "count": 0,
+        "spec_ref": "\u00a77.2 ARB-02"
+      },
+      "gnt_id_3": {
+        "count": 0,
+        "spec_ref": "\u00a77.2 ARB-02"
+      }
+    },
+    "CG_REQ_PATTERN": {
+      "no_requests__req_eq_0": {
+        "count": 8,
+        "spec_ref": "\u00a76.3 ARB-05"
+      },
+      "single_request__popcount_1": {
+        "count": 0,
+        "spec_ref": "\u00a76.3 ARB-01"
+      },
+      "multi_request__1_lt_pc_lt_N": {
+        "count": 0,
+        "spec_ref": "\u00a76.3 SCN-A"
+      },
+      "all_requests__req_all_ones": {
+        "count": 0,
+        "spec_ref": "\u00a76.3 WRR-03"
+      }
+    },
+    "CG_ACK_GRANT": {
+      "grant_AND_ack_1": {
+        "count": 0,
+        "spec_ref": "\u00a76.2 CRD-01"
+      },
+      "grant_AND_ack_0": {
+        "count": 0,
+        "spec_ref": "\u00a76.2 CRD-02"
+      },
+      "no_grant_AND_req_nonzero": {
+        "count": 0,
+        "spec_ref": "\u00a78.2 CRD-05 replenish"
+      },
+      "no_grant_AND_req_eq_0": {
+        "count": 8,
+        "spec_ref": "\u00a77.1 ARB-05 idle"
+      }
+    },
+    "CG_PRIO_UPDATE": {
+      "prio_upt_alone__ack_0": {
+        "count": 4,
+        "spec_ref": "\u00a76.1 PRT-01"
+      },
+      "prio_upt_concurrent_ack__PRT03": {
+        "count": 0,
+        "spec_ref": "\u00a76.1 PRT-03 SCN-C"
+      },
+      "prio_zero__PRT05": {
+        "count": 0,
+        "spec_ref": "\u00a714.2 PRT-05"
+      },
+      "prio_one__boundary_low": {
+        "count": 0,
+        "spec_ref": "\u00a714.2"
+      },
+      "prio_14__near_max": {
+        "count": 0,
+        "spec_ref": "\u00a714.2"
+      },
+      "prio_15__max__PRM04": {
+        "count": 1,
+        "spec_ref": "\u00a714.2 PRM-04"
+      }
+    },
+    "CG_PRIO_ID": {
+      "prio_id_0": {
+        "count": 1,
+        "spec_ref": "\u00a76.1 PRT-02"
+      },
+      "prio_id_1": {
+        "count": 1,
+        "spec_ref": "\u00a76.1 PRT-02"
+      },
+      "prio_id_2": {
+        "count": 1,
+        "spec_ref": "\u00a76.1 PRT-02"
+      },
+      "prio_id_3": {
+        "count": 1,
+        "spec_ref": "\u00a76.1 PRT-02"
+      }
+    },
+    "CG_PRIO_VALUE": {
+      "prio_val_0": {
+        "count": 0,
+        "spec_ref": "\u00a714.2 PRT-05"
+      },
+      "prio_val_1": {
+        "count": 0,
+        "spec_ref": "\u00a714.2 CRD-04"
+      },
+      "prio_val_14": {
+        "count": 0,
+        "spec_ref": "\u00a714.2"
+      },
+      "prio_val_15": {
+        "count": 1,
+        "spec_ref": "\u00a714.2 PRM-04"
+      }
+    },
+    "CG_PTR_POSN": {
+      "ptr_0": {
+        "count": 8,
+        "spec_ref": "\u00a76.3 PTR-02"
+      },
+      "ptr_1": {
+        "count": 0,
+        "spec_ref": "\u00a76.3 PTR-02"
+      },
+      "ptr_2": {
+        "count": 0,
+        "spec_ref": "\u00a76.3 PTR-02"
+      },
+      "ptr_3": {
+        "count": 0,
+        "spec_ref": "\u00a76.3 PTR-02"
+      }
+    },
+    "CG_PTR_WRAP": {
+      "ptr_wrapped_N_minus1_to_0": {
+        "count": 0,
+        "spec_ref": "\u00a716.1 PTR-03"
+      }
+    },
+    "CG_CREDIT": {
+      "credit_at_1__about_to_exhaust": {
+        "count": 4,
+        "spec_ref": "\u00a76.2 CRD-01"
+      },
+      "credit_at_0__exhausted": {
+        "count": 0,
+        "spec_ref": "\u00a78.2 CRD-03 ARB-06"
+      },
+      "credit_replenished__prio_plus_1": {
+        "count": 0,
+        "spec_ref": "\u00a76.2 CRD-03 CRD-04"
+      }
+    },
+    "CG_LATENCY": {
+      "one_cycle_grant__credits_available": {
+        "count": 0,
+        "spec_ref": "\u00a79.2 LAT-01"
+      },
+      "two_cycle_grant__after_replenish": {
+        "count": 0,
+        "spec_ref": "\u00a79.2 LAT-02"
+      }
+    },
+    "CG_WRR": {
+      "high_weight_granted__prio_gte_8": {
+        "count": 0,
+        "spec_ref": "\u00a714.2 WRR-01 WRR-04"
+      },
+      "low_weight_granted__prio_lt_4": {
+        "count": 0,
+        "spec_ref": "\u00a714.2 WRR-04"
+      },
+      "replenish_epoch_observed": {
+        "count": 0,
+        "spec_ref": "\u00a714.2 WRR-02 CRD-03"
+      }
+    },
+    "CG_CODE": {
+      "found_branch__req_AND_credit_gt_0": {
+        "count": 0,
+        "spec_ref": "RTL line 82 (found=1)"
+      },
+      "not_found_branch__replenish_path": {
+        "count": 0,
+        "spec_ref": "RTL line 115 (found=0)"
+      },
+      "ack_flop_path__ack_eq_1": {
+        "count": 0,
+        "spec_ref": "RTL line 172 (ack=1)"
+      },
+      "replenish_flop_path__gnt_w_eq_0": {
+        "count": 8,
+        "spec_ref": "RTL line 172 (gnt_w=0)"
+      },
+      "prio_upt_reg_write": {
+        "count": 4,
+        "spec_ref": "RTL line 159 (prio_upt=1)"
+      },
+      "prio_zero_guard__no_replenish": {
+        "count": 0,
+        "spec_ref": "RTL line 127 (prio=0)"
+      },
+      "ptr_at_N_minus1__wrap_case": {
+        "count": 0,
+        "spec_ref": "RTL line 110 (idx=N-1)"
+      },
+      "credit_w_eq_1__decrement_to_0": {
+        "count": 0,
+        "spec_ref": "RTL line 104 (credit=1)"
+      }
+    }
+  },
+  "test_name": "PRT01Test"
+}
