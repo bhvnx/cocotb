@@ -1,0 +1,22 @@
+# booley-init-origin: port
+# booley.toml - project-level config for Booley.
+#
+# Intentionally left empty by `booley init`.
+# Populate this file with the booley-setup skill (Step 2, project config) after
+# it has inspected the repository's docs, manifests, filelists, scripts, and CI.
+#
+# Does a test need a non-RTL build step before it can run (e.g. cross-compile
+# the selected test's firmware)? Declare it as Pre-Sim Commands —
+# shell lines run inside the Sandbox immediately before each sim run, under
+# the BOOLEY_* env contract (BOOLEY_TEST_NAME, BOOLEY_TEST_NAMES,
+# BOOLEY_TEST_RUN_NAME, BOOLEY_TEST_VARIANT, BOOLEY_TEST_SEED,
+# BOOLEY_RUN_CWD, BOOLEY_BUILD_ROOT, ...). Reference:
+# /booley-docs/FLOW-SIM.md → "Pre-Sim Commands" (Sandbox), online:
+# https://booley.dev/docs/flow-sim/#pre-sim-commands-flowssimpre_run_commands
+#
+# [flows.sim]
+# pre_run_commands = ["make -C tests build_case CASE=$BOOLEY_TEST_NAME"]
+
+[agent]
+default = "claude"
+auth = "subscription"

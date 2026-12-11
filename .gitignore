@@ -81,7 +81,12 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-.booley/
+# Booley — ignore most of the managed directory but track the durable config files
+.booley/*
+!.booley/.gitignore
+!.booley/FUSESOC_IGNORE
+!.booley/booley.toml
+!.booley/tests.toml
 
 # IPython
 profile_default/
@@ -192,9 +197,9 @@ cython_debug/
 .abstra/
 
 # Visual Studio Code
-#  Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
+#  Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore
 #  that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#  and can be added to the global gitignore or merged into this file. However, if you prefer, 
+#  and can be added to the global gitignore or merged into this file. However, if you prefer,
 #  you could uncomment the following to ignore the entire vscode folder
 # .vscode/
 

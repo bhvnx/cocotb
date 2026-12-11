@@ -1,0 +1,5 @@
+# tests.toml - per-Target Tests, Test Variants and seeds (verification intent).
+#
+# Intentionally left empty by `booley init`.
+# Populate this file with the booley-setup skill (Step 2, project config), which
+# reads the annotated TESTS_TEMPLATE.toml shipped with the skill.
