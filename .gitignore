@@ -81,6 +81,8 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
+.booley/
+
 # IPython
 profile_default/
 ipython_config.py
